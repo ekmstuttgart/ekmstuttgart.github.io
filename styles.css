@@ -1,0 +1,388 @@
+:root {
+  --ink: #454545;
+  --gold: #89744d;
+  --nav: #4a3f54;
+  --line: #dedede;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #fff;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #5b6cb1;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  left: 12px;
+  top: -50px;
+  padding: 10px 14px;
+  color: #fff;
+  background: var(--nav);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.top-visual {
+  position: relative;
+  height: 176px;
+  overflow: hidden;
+  border-bottom: 1px solid #eee;
+  background:
+    linear-gradient(145deg, transparent 0 50%, rgba(194, 196, 225, .78) 50.2% 58%, transparent 58.2%),
+    linear-gradient(25deg, transparent 0 68%, rgba(201, 181, 230, .82) 68.2% 76%, transparent 76.2%),
+    linear-gradient(135deg, #fff 0 35%, #f6f4fb 35% 62%, #fff 62%);
+}
+
+.top-visual::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -25px;
+  width: 320px;
+  height: 260px;
+  border-left: 90px solid rgba(221, 185, 224, .62);
+  transform: rotate(18deg);
+}
+
+.brand {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 44px;
+  width: min(720px, calc(100% - 40px));
+  transform: translateX(-50%);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(72, 63, 83, .18);
+}
+
+.brand-name {
+  display: block;
+  font-family: "Trebuchet MS", Helvetica, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.nav-shell {
+  position: relative;
+  z-index: 10;
+  height: 76px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 1px 7px rgba(0, 0, 0, .08);
+}
+
+.main-nav {
+  width: 950px;
+  max-width: calc(100% - 40px);
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.main-nav a {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  border-right: 1px solid rgba(255, 255, 255, .7);
+}
+
+.main-nav a:first-child {
+  width: 42px;
+  justify-content: center;
+  margin-left: 30px;
+  padding: 0;
+  color: #fff;
+  background: var(--nav);
+  font-size: 17px;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: #75688a;
+}
+
+.church-menu {
+  position: relative;
+}
+
+.menu-arrow {
+  margin-left: 7px;
+  font-size: 9px;
+}
+
+.subnav {
+  position: absolute;
+  z-index: 30;
+  top: 42px;
+  left: 0;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+}
+
+.church-menu:hover .subnav,
+.church-menu:focus-within .subnav {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.subnav a {
+  width: 100%;
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  white-space: nowrap;
+}
+
+main {
+  min-height: 620px;
+  padding: 54px 28px 80px;
+}
+
+.content {
+  width: 1024px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 32px;
+  color: #666;
+  text-align: center;
+  font-family: "Malgun Gothic", Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.section {
+  margin-top: 56px;
+}
+
+.section-title {
+  margin: 0 0 13px;
+  color: var(--gold);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.worship-time,
+.theme {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.worship-time {
+  font-size: 16px;
+}
+
+.worship-place,
+.contact,
+.theme-scripture,
+.theme-german {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.theme-scripture,
+.theme-german {
+  color: #111;
+  font-size: 18px;
+}
+
+.contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.theme-block {
+  margin-top: 56px;
+}
+
+.theme-scripture strong {
+  font-weight: 400;
+}
+
+footer {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #e5e5e5;
+  color: #424242;
+  background: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: block;
+  padding: 28px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+}
+
+.card:hover {
+  border-color: var(--gold);
+}
+
+.card h2 {
+  margin: 0;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 8px 18px;
+  line-height: 1.5;
+}
+
+.timeline time {
+  font-weight: 700;
+}
+
+.intro,
+.directions,
+.schedule,
+.mission {
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .top-visual {
+    height: 150px;
+  }
+
+  .brand {
+    top: 38px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-subtitle {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .nav-shell {
+    height: 58px;
+    background: var(--nav);
+  }
+
+  .main-nav {
+    height: 58px;
+    max-width: 100%;
+  }
+
+  .main-nav a {
+    display: none;
+  }
+
+  .main-nav a:first-child {
+    display: flex;
+    height: 58px;
+    margin: 0;
+  }
+
+  .church-menu {
+    display: block;
+  }
+
+  .church-menu > a {
+    display: flex;
+    height: 58px;
+    color: #fff;
+  }
+
+  .subnav {
+    display: none;
+  }
+
+  main {
+    min-height: 560px;
+    padding: 42px 20px 60px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  .section,
+  .theme-block {
+    margin-top: 42px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    grid-template-columns: 110px 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .subnav {
+    transition: none;
+  }
+}
